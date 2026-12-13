@@ -57,7 +57,9 @@ export class Template {
       return renderContent(content, Handlebars.escapeExpression);
     });
     Handlebars.registerHelper('renderTableCell', (content) => {
-      return renderContent(content, Handlebars.escapeExpression).replace(/\|/g, '\\|');
+      return renderContent(content, Handlebars.escapeExpression)
+        .replace(/\s*\n\s*/g, ' ')
+        .replace(/(?<!\\)\|/g, '\\|');
     });
     Handlebars.registerHelper('heading', heading);
     Handlebars.registerHelper('inlineCode', (text) => {
