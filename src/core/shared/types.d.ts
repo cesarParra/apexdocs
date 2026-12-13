@@ -312,6 +312,7 @@ export type TemplateHelpers = {
   link: (source: StringOrLink) => string;
   code: (codeBlock: CodeBlock) => string;
   renderContent: (content?: RenderableContent[]) => string;
+  renderTableCell: (content?: RenderableContent[]) => string;
   heading: (level: number, text: string) => string;
   inlineCode: (text: string) => string;
   eq: (a: unknown, b: unknown) => boolean;

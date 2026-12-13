@@ -77,6 +77,18 @@ export function renderContent(content?: RenderableContent[] | null, escapeFuncti
 }
 
 /**
+ * Render content for a Markdown table cell: newlines become spaces and unescaped pipes are escaped.
+ */
+export function renderTableCell(
+  content?: RenderableContent[] | null,
+  escapeFunction?: (text: string) => string,
+): string {
+  return renderContent(content, escapeFunction)
+    .replace(/\s*\n\s*/g, ' ')
+    .replace(/(?<!\\)\|/g, '\\|');
+}
+
+/**
  * Create a Markdown heading with the given level and text.
  */
 export function heading(level: number, text: string): string {
@@ -161,6 +173,7 @@ export const templateHelpers: TemplateHelpers = {
   link,
   code,
   renderContent: (content) => renderContent(content), // Wrap to match TemplateHelpers signature
+  renderTableCell: (content) => renderTableCell(content),
   heading,
   inlineCode,
   eq,

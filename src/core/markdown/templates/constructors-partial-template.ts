@@ -13,7 +13,7 @@ export const constructorsPartialTemplate = `
 | Name | Type | Description |
 |------|------|-------------|
 {{#each parameters.value}}
-| {{name}} | {{link type}} | {{{renderContent description}}} |
+| {{name}} | {{link type}} | {{{renderTableCell description}}} |
 {{/each}}
 {{/if}}
 

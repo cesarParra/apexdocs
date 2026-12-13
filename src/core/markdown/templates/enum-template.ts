@@ -7,6 +7,6 @@ export const enumMarkdownTemplate = `
 | Value | Description |
 |-------|-------------|
 {{#each values.value}}
-| {{value}} | {{description}} |
+| {{value}} | {{{renderTableCell description}}} |
 {{/each}}
 `.trim();

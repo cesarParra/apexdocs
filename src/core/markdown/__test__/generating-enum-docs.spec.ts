@@ -58,5 +58,29 @@ describe('Generates enum documentation', () => {
         expect(value1Index).toBeGreaterThan(value2Index);
       });
     });
+
+    it.each([
+      [
+        'escapes pipes, including inside inline code',
+        '/** @description a | b, `x | y` */',
+        '| VALUE1 | a \\| b, `x \\| y` |',
+      ],
+      ['keeps pipes that are already escaped', '/** @description a \\| b */', '| VALUE1 | a \\| b |'],
+      [
+        'keeps multi-paragraph descriptions on one row',
+        '/**\n * @description First line.\n *\n * Second paragraph.\n */',
+        '| VALUE1 | First line. Second paragraph. |',
+      ],
+    ])('table cell %s', async (_: string, docComment: string, expectedRow: string) => {
+      const input = `
+      public enum MyEnum {
+        ${docComment}
+        VALUE1
+      }
+      `;
+
+      const result = await generateDocs([unparsedApexBundleFromRawString(input)])();
+      assertEither(result, (data) => expect(data).firstDocContains(expectedRow));
+    });
   });
 });

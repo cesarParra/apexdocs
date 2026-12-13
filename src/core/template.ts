@@ -13,6 +13,7 @@ import {
   link,
   code,
   renderContent,
+  renderTableCell,
   heading,
   inlineCode,
   eq,
@@ -55,6 +56,9 @@ export class Template {
     // in user-provided content (like strings and link titles) to prevent XSS attacks
     Handlebars.registerHelper('renderContent', (content) => {
       return renderContent(content, Handlebars.escapeExpression);
+    });
+    Handlebars.registerHelper('renderTableCell', (content) => {
+      return renderTableCell(content, Handlebars.escapeExpression);
     });
     Handlebars.registerHelper('heading', heading);
     Handlebars.registerHelper('inlineCode', (text) => {
