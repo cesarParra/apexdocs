@@ -13,6 +13,7 @@ import {
   link,
   code,
   renderContent,
+  renderTableCell,
   heading,
   inlineCode,
   eq,
@@ -57,9 +58,7 @@ export class Template {
       return renderContent(content, Handlebars.escapeExpression);
     });
     Handlebars.registerHelper('renderTableCell', (content) => {
-      return renderContent(content, Handlebars.escapeExpression)
-        .replace(/\s*\n\s*/g, ' ')
-        .replace(/(?<!\\)\|/g, '\\|');
+      return renderTableCell(content, Handlebars.escapeExpression);
     });
     Handlebars.registerHelper('heading', heading);
     Handlebars.registerHelper('inlineCode', (text) => {

@@ -59,44 +59,28 @@ describe('Generates enum documentation', () => {
       });
     });
 
-    it('renders value descriptions with escaped pipes and inline code', async () => {
+    it.each([
+      [
+        'escapes pipes, including inside inline code',
+        '/** @description a | b, `x | y` */',
+        '| VALUE1 | a \\| b, `x \\| y` |',
+      ],
+      ['keeps pipes that are already escaped', '/** @description a \\| b */', '| VALUE1 | a \\| b |'],
+      [
+        'keeps multi-paragraph descriptions on one row',
+        '/**\n * @description First line.\n *\n * Second paragraph.\n */',
+        '| VALUE1 | First line. Second paragraph. |',
+      ],
+    ])('table cell %s', async (_: string, docComment: string, expectedRow: string) => {
       const input = `
       public enum MyEnum {
-        /** @description a | b, \`x | y\` */
+        ${docComment}
         VALUE1
       }
       `;
 
       const result = await generateDocs([unparsedApexBundleFromRawString(input)])();
-      assertEither(result, (data) => expect(data).firstDocContains('| VALUE1 | a \\| b, `x \\| y` |'));
-    });
-
-    it('keeps pipes that are already escaped', async () => {
-      const input = `
-      public enum MyEnum {
-        /** @description a \\| b */
-        VALUE1
-      }
-      `;
-
-      const result = await generateDocs([unparsedApexBundleFromRawString(input)])();
-      assertEither(result, (data) => expect(data).firstDocContains('| VALUE1 | a \\| b |'));
-    });
-
-    it('keeps multi-paragraph value descriptions on one table row', async () => {
-      const input = `
-      public enum MyEnum {
-        /**
-         * @description First line.
-         *
-         * Second paragraph.
-         */
-        VALUE1
-      }
-      `;
-
-      const result = await generateDocs([unparsedApexBundleFromRawString(input)])();
-      assertEither(result, (data) => expect(data).firstDocContains('| VALUE1 | First line. Second paragraph. |'));
+      assertEither(result, (data) => expect(data).firstDocContains(expectedRow));
     });
   });
 });
