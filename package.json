@@ -95,7 +95,7 @@
     "fp-ts": "^2.16.8",
     "handlebars": "^4.7.8",
     "js-yaml": "^4.3.3",
-    "minimatch": "^10.0.1",
+    "minimatch": "^11.0.13",
     "yargs": "^17.7.2"
   },
   "imports": {
