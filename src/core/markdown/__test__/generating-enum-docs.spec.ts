@@ -58,5 +58,17 @@ describe('Generates enum documentation', () => {
         expect(value1Index).toBeGreaterThan(value2Index);
       });
     });
+
+    it('renders value descriptions with escaped pipes and inline code', async () => {
+      const input = `
+      public enum MyEnum {
+        /** @description a | b, \`x | y\` */
+        VALUE1
+      }
+      `;
+
+      const result = await generateDocs([unparsedApexBundleFromRawString(input)])();
+      assertEither(result, (data) => expect(data).firstDocContains('| VALUE1 | a \\| b, `x \\| y` |'));
+    });
   });
 });

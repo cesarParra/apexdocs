@@ -452,4 +452,36 @@ describe('When generating documentation for a class', () => {
       assertEither(result, (data) => expect(data).firstDocContains('visibleMethod'));
     });
   });
+
+  describe('parameter tables', () => {
+    it('escapes pipes in method parameter descriptions', async () => {
+      const input = `
+      public class MyClass {
+        /**
+         * @param delimiter separator character, e.g. \`|\` or a | b
+         */
+        public static Integer countParts(String delimiter) { return 0; }
+      }
+      `;
+
+      const result = await generateDocs([unparsedApexBundleFromRawString(input)])();
+      assertEither(result, (data) =>
+        expect(data).firstDocContains('| delimiter | String | separator character, e.g. `\\|` or a \\| b |'),
+      );
+    });
+
+    it('escapes pipes in constructor parameter descriptions', async () => {
+      const input = `
+      public class MyClass {
+        /**
+         * @param delimiter a | b
+         */
+        public MyClass(String delimiter) {}
+      }
+      `;
+
+      const result = await generateDocs([unparsedApexBundleFromRawString(input)])();
+      assertEither(result, (data) => expect(data).firstDocContains('| delimiter | String | a \\| b |'));
+    });
+  });
 });

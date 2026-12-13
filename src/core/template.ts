@@ -56,6 +56,9 @@ export class Template {
     Handlebars.registerHelper('renderContent', (content) => {
       return renderContent(content, Handlebars.escapeExpression);
     });
+    Handlebars.registerHelper('renderTableCell', (content) => {
+      return renderContent(content, Handlebars.escapeExpression).replace(/\|/g, '\\|');
+    });
     Handlebars.registerHelper('heading', heading);
     Handlebars.registerHelper('inlineCode', (text) => {
       return new Handlebars.SafeString(inlineCode(text));
