@@ -76,14 +76,14 @@
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^24.3.0",
     "@types/yargs": "^17.0.32",
-    "@vitest/coverage-v8": "^4.1.8",
+    "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^9.34.0",
     "eslint-config-prettier": "^9.1.0",
     "pkgroll": "^2.29.1",
     "prettier": "^3.3.2",
     "typescript": "^5.9.2",
     "typescript-eslint": "^8.41.0",
-    "vitest": "^4.1.8",
+    "vitest": "^4.1.12",
     "wireit": "^0.14.12"
   },
   "dependencies": {
