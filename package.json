@@ -79,7 +79,7 @@
     "@vitest/coverage-v8": "^4.1.8",
     "eslint": "^9.34.0",
     "eslint-config-prettier": "^9.1.0",
-    "pkgroll": "^2.4.2",
+    "pkgroll": "^2.29.1",
     "prettier": "^3.3.2",
     "typescript": "^5.9.2",
     "typescript-eslint": "^8.41.0",
