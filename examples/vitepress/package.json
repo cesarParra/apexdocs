@@ -11,5 +11,8 @@
   },
   "dependencies": {
     "rimraf": "^6.1.5"
+  },
+  "overrides": {
+    "vite": "^6.4.4"
   }
 }
