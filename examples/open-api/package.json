@@ -2,7 +2,7 @@
   "name": "openapi-example",
   "scripts": {
     "docs:clean": "rimraf docs",
-    "docs:gen": "ts-node ../../src/cli/generate.ts openapi",
+    "docs:gen": "ts-node ../../src/cli/generate.ts openapi --parallelReflection=false",
     "apexdocs:build": "npm run docs:clean && npm run docs:gen"
   },
   "devDependencies": {
