@@ -2,7 +2,7 @@
   "name": "changelog-example",
   "scripts": {
     "docs:clean": "rimraf docs",
-    "docs:build": "ts-node ../../src/cli/generate.ts changelog",
+    "docs:build": "ts-node ../../src/cli/generate.ts changelog --parallelReflection=false",
     "docs:help": "ts-node ../../src/cli/generate.ts changelog --help",
     "docs:gen": "npm run docs:clean && npm run docs:build"
   },
